@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clicker Game</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      color: #f5f5f5;
+      background: linear-gradient(135deg, #151525, #29294a);
+    }
+    .game {
+      width: min(90%, 420px);
+      padding: 36px 24px;
+      text-align: center;
+      background: #202033;
+      border: 1px solid #414164;
+      border-radius: 20px;
+      box-shadow: 0 16px 45px #0006;
+    }
+    h1 { margin-top: 0; }
+    .count {
+      margin: 24px 0;
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: #9bdeff;
+    }
+    button {
+      width: 100%;
+      padding: 18px;
+      border: 0;
+      border-radius: 12px;
+      color: #171727;
+      background: #8ee3ff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform .08s, background .15s;
+    }
+    button:hover { background: #b1edff; }
+    button:active { transform: scale(.97); }
+    .reset {
+      margin-top: 12px;
+      color: #eee;
+      background: #555572;
+      font-size: 1rem;
+    }
+    .reset:hover { background: #69698a; }
+    p { color: #c8c8dc; }
+  </style>
+</head>
+<body>
+  <main class="game">
+    <h1>Clicker Game</h1>
+    <p>Click the button and see how high you can count!</p>
+    <div class="count" id="count" aria-live="polite">0</div>
+    <button id="clickButton">CLICK ME!</button>
+    <button class="reset" id="resetButton">Reset clicks</button>
+    <p id="message">You've clicked 0 times.</p>
+  </main>
+
+  <script>
+    let clicks = 0;
+
+    const countDisplay = document.getElementById("count");
+    const message = document.getElementById("message");
+
+    document.getElementById("clickButton").addEventListener("click", () => {
+      clicks++;
+      countDisplay.textContent = clicks;
+      message.textContent = `You've clicked ${clicks} ${clicks === 1 ? "time" : "times"}.`;
+    });
+
+    document.getElementById("resetButton").addEventListener("click", () => {
+      clicks = 0;
+      countDisplay.textContent = clicks;
+      message.textContent = "You've clicked 0 times.";
+    });
+  </script>
+</body>
+</html>
